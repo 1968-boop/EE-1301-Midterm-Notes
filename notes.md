@@ -430,6 +430,7 @@ int main() {
     cout << x; // works
 }
 4. Call by Value vs Call by Reference
+
 Call by Value
 
 What it is:
@@ -446,6 +447,7 @@ int main() {
     change(num);
     cout << num; // still 5
 }
+
 Call by Reference
 
 What it is:
@@ -466,6 +468,37 @@ int main() {
     change(num);
     cout << num; // now 100
 }
+
+✅ Pass by Value
+A copy of the variable is sent to the function.
+Changes inside the function do NOT affect the original variable in main().
+The original value in main() stays the same no matter what the function does.
+
+Analogy: You give someone a photocopy of a document—they can scribble all they want, but your original stays intact.
+
+✅ Pass by Reference
+The function receives a reference (alias) to the original variable using &.
+Changes inside the function DO affect the original variable in main().
+Any modification is immediately reflected in main().
+
+Analogy: You hand someone your actual document—they’re writing on the original, so changes are permanent.
+
+🔑 Quick Memory Tip
+Value = copy → safe
+Reference = original → can change
+Optional Visual:
+Pass by value:
+main:num -> 5
+function:x -> copy of 5
+change x = 100
+main:num -> 5 (unchanged)
+
+Pass by reference:
+main:num -> 5
+function:x -> alias to num
+change x = 100
+main:num -> 100 (changed)
+
 🔑 Super Clear Summary
 Return type → what comes back
 Arguments → values you give
